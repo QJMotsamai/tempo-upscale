@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Run directly from a source checkout without installing the package.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -n "${PYTHONPATH:-}" ]; then
+    PYTHONPATH="$ROOT:$PYTHONPATH"
+else
+    PYTHONPATH="$ROOT"
+fi
+export PYTHONPATH
+exec "${PYTHON:-python3}" -m tempo_upscale.cli "$@"
