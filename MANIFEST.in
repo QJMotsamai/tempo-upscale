@@ -1,0 +1,5 @@
+include README.md LICENSE AGENTS.md SKILL.md
+recursive-include bin *
+recursive-include examples *.md *.mp4
+recursive-include tests *.py
+recursive-include .github *.yml
